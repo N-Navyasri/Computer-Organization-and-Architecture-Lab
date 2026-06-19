@@ -1,0 +1,217 @@
+
+a.out:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000a2000000 <main>:
+    a2000000:	00000297          	auipc	t0,0x0
+    a2000004:	03c28293          	addi	t0,t0,60 # a200003c <mtrap_handler>
+    a2000008:	30529073          	csrw	mtvec,t0
+    a200000c:	00000297          	auipc	t0,0x0
+    a2000010:	03628293          	addi	t0,t0,54 # a2000042 <strap_handler>
+    a2000014:	10529073          	csrw	stvec,t0
+    a2000018:	00000297          	auipc	t0,0x0
+    a200001c:	03028293          	addi	t0,t0,48 # a2000048 <supervisor>
+    a2000020:	34129073          	csrw	mepc,t0
+    a2000024:	6289                	lui	t0,0x2
+    a2000026:	8002829b          	addiw	t0,t0,-2048
+    a200002a:	3002b073          	csrc	mstatus,t0
+    a200002e:	6285                	lui	t0,0x1
+    a2000030:	8002829b          	addiw	t0,t0,-2048
+    a2000034:	3002a073          	csrs	mstatus,t0
+    a2000038:	30200073          	mret
+
+00000000a200003c <mtrap_handler>:
+    a200003c:	342022f3          	csrr	t0,mcause
+    a2000040:	bff5                	j	a200003c <mtrap_handler>
+
+00000000a2000042 <strap_handler>:
+    a2000042:	142022f3          	csrr	t0,scause
+    a2000046:	bff5                	j	a2000042 <strap_handler>
+
+00000000a2000048 <supervisor>:
+    a2000048:	00002297          	auipc	t0,0x2
+    a200004c:	fb828293          	addi	t0,t0,-72 # a2002000 <l3_pt>
+    a2000050:	00003317          	auipc	t1,0x3
+    a2000054:	fb030313          	addi	t1,t1,-80 # a2003000 <l2_pt>
+    a2000058:	00c35313          	srli	t1,t1,0xc
+    a200005c:	032a                	slli	t1,t1,0xa
+    a200005e:	00136313          	ori	t1,t1,1
+    a2000062:	0062b023          	sd	t1,0(t0)
+    a2000066:	00003297          	auipc	t0,0x3
+    a200006a:	f9a28293          	addi	t0,t0,-102 # a2003000 <l2_pt>
+    a200006e:	00005317          	auipc	t1,0x5
+    a2000072:	f9230313          	addi	t1,t1,-110 # a2005000 <l1_usr>
+    a2000076:	00c35313          	srli	t1,t1,0xc
+    a200007a:	032a                	slli	t1,t1,0xa
+    a200007c:	00136313          	ori	t1,t1,1
+    a2000080:	0062b023          	sd	t1,0(t0)
+    a2000084:	00004317          	auipc	t1,0x4
+    a2000088:	f7c30313          	addi	t1,t1,-132 # a2004000 <l1_id>
+    a200008c:	00c35313          	srli	t1,t1,0xc
+    a2000090:	032a                	slli	t1,t1,0xa
+    a2000092:	00136313          	ori	t1,t1,1
+    a2000096:	0062b823          	sd	t1,16(t0)
+    a200009a:	00005297          	auipc	t0,0x5
+    a200009e:	f6628293          	addi	t0,t0,-154 # a2005000 <l1_usr>
+    a20000a2:	00007317          	auipc	t1,0x7
+    a20000a6:	f5e30313          	addi	t1,t1,-162 # a2007000 <l0_usr>
+    a20000aa:	00c35313          	srli	t1,t1,0xc
+    a20000ae:	032a                	slli	t1,t1,0xa
+    a20000b0:	00136313          	ori	t1,t1,1
+    a20000b4:	0062b023          	sd	t1,0(t0)
+    a20000b8:	00004297          	auipc	t0,0x4
+    a20000bc:	f4828293          	addi	t0,t0,-184 # a2004000 <l1_id>
+    a20000c0:	00006317          	auipc	t1,0x6
+    a20000c4:	f4030313          	addi	t1,t1,-192 # a2006000 <l0_id>
+    a20000c8:	00c35313          	srli	t1,t1,0xc
+    a20000cc:	032a                	slli	t1,t1,0xa
+    a20000ce:	00136313          	ori	t1,t1,1
+    a20000d2:	6385                	lui	t2,0x1
+    a20000d4:	8803839b          	addiw	t2,t2,-1920
+    a20000d8:	929e                	add	t0,t0,t2
+    a20000da:	0062b023          	sd	t1,0(t0)
+    a20000de:	00006297          	auipc	t0,0x6
+    a20000e2:	f2228293          	addi	t0,t0,-222 # a2006000 <l0_id>
+    a20000e6:	000a2337          	lui	t1,0xa2
+    a20000ea:	032a                	slli	t1,t1,0xa
+    a20000ec:	0cf00393          	li	t2,207
+    a20000f0:	00736333          	or	t1,t1,t2
+    a20000f4:	0062b023          	sd	t1,0(t0)
+    a20000f8:	00007297          	auipc	t0,0x7
+    a20000fc:	f0828293          	addi	t0,t0,-248 # a2007000 <l0_usr>
+    a2000100:	000a2337          	lui	t1,0xa2
+    a2000104:	2305                	addiw	t1,t1,1
+    a2000106:	032a                	slli	t1,t1,0xa
+    a2000108:	0df00393          	li	t2,223
+    a200010c:	00736333          	or	t1,t1,t2
+    a2000110:	0062b023          	sd	t1,0(t0)
+    a2000114:	4e05                	li	t3,1
+
+00000000a2000116 <data_map_loop>:
+    a2000116:	000a2337          	lui	t1,0xa2
+    a200011a:	2305                	addiw	t1,t1,1
+    a200011c:	9372                	add	t1,t1,t3
+    a200011e:	032a                	slli	t1,t1,0xa
+    a2000120:	0df00393          	li	t2,223
+    a2000124:	00736333          	or	t1,t1,t2
+    a2000128:	003e1e93          	slli	t4,t3,0x3
+    a200012c:	00007297          	auipc	t0,0x7
+    a2000130:	ed428293          	addi	t0,t0,-300 # a2007000 <l0_usr>
+    a2000134:	92f6                	add	t0,t0,t4
+    a2000136:	0062b023          	sd	t1,0(t0)
+    a200013a:	0e05                	addi	t3,t3,1
+    a200013c:	4f21                	li	t5,8
+    a200013e:	fdee4ce3          	blt	t3,t5,a2000116 <data_map_loop>
+    a2000142:	00002297          	auipc	t0,0x2
+    a2000146:	ebe28293          	addi	t0,t0,-322 # a2002000 <l3_pt>
+    a200014a:	00c2d293          	srli	t0,t0,0xc
+    a200014e:	4325                	li	t1,9
+    a2000150:	1372                	slli	t1,t1,0x3c
+    a2000152:	0062e2b3          	or	t0,t0,t1
+    a2000156:	00008317          	auipc	t1,0x8
+    a200015a:	eca30313          	addi	t1,t1,-310 # a2008020 <satp_config>
+    a200015e:	00533023          	sd	t0,0(t1)
+    a2000162:	10000293          	li	t0,256
+    a2000166:	1002b073          	csrc	sstatus,t0
+    a200016a:	00008317          	auipc	t1,0x8
+    a200016e:	eb630313          	addi	t1,t1,-330 # a2008020 <satp_config>
+    a2000172:	00033383          	ld	t2,0(t1)
+    a2000176:	12000073          	sfence.vma
+    a200017a:	18039073          	csrw	satp,t2
+    a200017e:	12000073          	sfence.vma
+    a2000182:	4e81                	li	t4,0
+    a2000184:	141e9073          	csrw	sepc,t4
+    a2000188:	10200073          	sret
+	...
+
+00000000a2001000 <user_code>:
+    a2001000:	00007297          	auipc	t0,0x7
+    a2001004:	00028293          	mv	t0,t0
+    a2001008:	0002b303          	ld	t1,0(t0) # a2008000 <var1>
+    a200100c:	00007297          	auipc	t0,0x7
+    a2001010:	ffc28293          	addi	t0,t0,-4 # a2008008 <var2>
+    a2001014:	0002b383          	ld	t2,0(t0)
+    a2001018:	00007297          	auipc	t0,0x7
+    a200101c:	ff828293          	addi	t0,t0,-8 # a2008010 <var3>
+    a2001020:	0002be03          	ld	t3,0(t0)
+    a2001024:	00007297          	auipc	t0,0x7
+    a2001028:	ff428293          	addi	t0,t0,-12 # a2008018 <var4>
+    a200102c:	0002be83          	ld	t4,0(t0)
+
+00000000a2001030 <loop>:
+    a2001030:	a001                	j	a2001030 <loop>
+
+Disassembly of section .data:
+
+00000000a2002000 <l3_pt>:
+	...
+
+00000000a2003000 <l2_pt>:
+	...
+
+00000000a2004000 <l1_id>:
+	...
+
+00000000a2005000 <l1_usr>:
+	...
+
+00000000a2006000 <l0_id>:
+	...
+
+00000000a2007000 <l0_usr>:
+	...
+
+00000000a2008000 <var1>:
+    a2008000:	0001                	nop
+    a2008002:	0000                	unimp
+    a2008004:	0000                	unimp
+	...
+
+00000000a2008008 <var2>:
+    a2008008:	0002                	c.slli64	zero
+    a200800a:	0000                	unimp
+    a200800c:	0000                	unimp
+	...
+
+00000000a2008010 <var3>:
+    a2008010:	00000003          	lb	zero,0(zero) # 0 <main-0xa2000000>
+    a2008014:	0000                	unimp
+	...
+
+00000000a2008018 <var4>:
+    a2008018:	0004                	0x4
+    a200801a:	0000                	unimp
+    a200801c:	0000                	unimp
+	...
+
+00000000a2008020 <satp_config>:
+	...
+
+Disassembly of section .riscv.attributes:
+
+0000000000000000 <.riscv.attributes>:
+   0:	3641                	addiw	a2,a2,-16
+   2:	0000                	unimp
+   4:	7200                	ld	s0,32(a2)
+   6:	7369                	lui	t1,0xffffa
+   8:	01007663          	bgeu	zero,a6,14 <main-0xa1ffffec>
+   c:	002c                	addi	a1,sp,8
+   e:	0000                	unimp
+  10:	7205                	lui	tp,0xfffe1
+  12:	3676                	fld	fa2,376(sp)
+  14:	6934                	ld	a3,80(a0)
+  16:	7032                	0x7032
+  18:	5f30                	lw	a2,120(a4)
+  1a:	326d                	addiw	tp,tp,-5
+  1c:	3070                	fld	fa2,224(s0)
+  1e:	615f 7032 5f30      	0x5f307032615f
+  24:	3266                	fld	ft4,120(sp)
+  26:	3070                	fld	fa2,224(s0)
+  28:	645f 7032 5f30      	0x5f307032645f
+  2e:	30703263          	0x30703263
+  32:	0800                	addi	s0,sp,16
+  34:	0a01                	addi	s4,s4,0
+  36:	0b              	Address 0x0000000000000036 is out of bounds.
+
